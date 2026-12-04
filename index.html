@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语义方向 · 35 子类交互记忆剧场</title>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --surface: #fffdf9;
+      --surface-2: #efe9dd;
+      --ink: #1d232f;
+      --muted: #666c7a;
+      --line: #dfd7c8;
+      --accent: #d97706;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --shadow: 0 10px 30px rgba(29, 35, 47, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #fffaf0 0%, var(--bg) 55%, #ece5d8 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 278px 1fr;
+      min-height: 100vh;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { max-height: 290px; border-right: none; border-bottom: 1px solid var(--line); }
+    }
+
+    .sidebar {
+      background: #faf6ee;
+      border-right: 1px solid var(--line);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+
+    .side-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .side-stats {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .side-search {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .side-search:focus { border-color: var(--accent); }
+    .cat-group { margin-bottom: 6px; }
+
+    .cat-head {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 6px 6px 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sub-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 7px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.14s ease;
+    }
+
+    .sub-item:hover { background: #fff; border-color: var(--line); }
+
+    .sub-item.active {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.12);
+      color: #b45309;
+    }
+
+    .sub-item .sub-num {
+      display: inline-block;
+      min-width: 22px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .sub-item small {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .main {
+      padding: 20px 22px 48px;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 880px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .stage-card { display: flex; flex-direction: column; }
+
+    .canvas-wrap {
+      position: relative;
+      min-height: 280px;
+      background: #171d2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas#stageCanvas { width: 100%; height: 280px; display: block; }
+
+    .replay-fab {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.68);
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .stage-caption {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      background: #fffcf6;
+    }
+
+    .caption-main { font-size: 0.96rem; font-weight: 700; }
+    .caption-sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    .lexicon-box {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--line);
+      background: #faf6ee;
+      flex: 1;
+    }
+
+    .lexicon-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .lexicon-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .en-chip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 6px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: all 0.14s ease;
+    }
+
+    .en-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .en-chip.active-en { border-color: var(--accent); background: #fffbeb; }
+    .en-chip .en-word { font-weight: 800; font-size: 0.92rem; font-family: Georgia, serif; }
+    .en-chip .en-nuance { font-size: 0.72rem; color: var(--muted); }
+
+    .controls-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .group-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 4px 0 7px;
+    }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .contrast-box {
+      margin-top: auto;
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      border: 1px dashed #cfc5b4;
+      line-height: 1.65;
+    }
+
+    .word-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+      border-left: 4px solid var(--blue);
+    }
+
+    .word-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05); }
+    .word-btn.active-dir { border-color: var(--accent); background: #fffbeb; }
+    .word-btn .top-row { font-weight: 800; font-size: 0.96rem; display: flex; justify-content: space-between; }
+    .word-btn .en-tag { font-size: 0.72rem; color: var(--muted); font-style: italic; }
+    .word-btn .hint { font-size: 0.74rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .story-card, .quiz-card { padding: 24px; }
+    .story-text {
+      font-size: 1.15rem;
+      line-height: 2.2;
+      background: #fcfaf4;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .kw-chip {
+      display: inline-block;
+      padding: 1px 10px;
+      margin: 0 3px;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #fff;
+      border: 1.5px solid var(--line);
+    }
+
+    .kw-chip.blank { background: var(--surface-2); color: transparent; border-style: dashed; min-width: 64px; text-align: center; }
+    .kw-chip.blank.selected-target { border-color: var(--blue); background: #eff6ff; }
+    .kw-chip.correct { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .bank-btn { border: 1.5px solid var(--line); background: #fff; padding: 7px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .bank-btn:disabled { opacity: 0.35; }
+
+    .quiz-q { font-size: 1.16rem; font-weight: 800; margin: 12px 0 16px; }
+    .quiz-options { display: grid; gap: 9px; }
+    .opt-btn { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 12px 15px; font-weight: 700; text-align: left; cursor: pointer; }
+    .opt-btn.right { background: #dcfce7; border-color: #22c55e; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #ef4444; }
+    .quiz-feedback { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); display: none; }
+    .quiz-feedback.show { display: block; }
+    .next-btn { margin-top: 14px; border: none; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title">
+        <span>🧭 语义方向剧场</span>
+        <span class="side-stats">35 小类</span>
+      </div>
+      <input class="side-search" id="sideSearch" type="search" placeholder="搜索编号、小类、方向或英文…" />
+      <div id="navTree"></div>
+    </aside>
+
+    <main class="main">
+      <header>
+        <div class="brand">
+          <h1 id="pageTitle">01 存在状况 <span style="font-size:0.9rem;color:var(--muted);font-weight:600;">Ontological status</span></h1>
+          <p id="pageDesc">所属大类：01 存在与发生 · 7 个语义方向 · 35 个英文表达</p>
+        </div>
+        <div class="top-actions">
+          <div class="pill-tabs">
+            <button class="tab-btn active" data-tab="stage">1. 因果舞台</button>
+            <button class="tab-btn" data-tab="story">2. 串联故事</button>
+            <button class="tab-btn" data-tab="quiz">3. 语感挑战</button>
+          </div>
+          <button class="icon-btn" id="soundToggle">🔊 音效开</button>
+        </div>
+      </header>
+
+      <section class="panel active" id="panel-stage">
+        <div class="stage-grid">
+          <div class="card stage-card">
+            <div class="canvas-wrap">
+              <canvas id="stageCanvas" width="600" height="280"></canvas>
+              <button class="replay-fab" id="replayFxBtn">↻ 重播动画</button>
+            </div>
+            <div class="stage-caption">
+              <div class="caption-main" id="captionMain">点击右侧任意语义方向，开始舞台演示。</div>
+              <div class="caption-sub" id="captionSub">每个英文表达都配有独立动画与发音朗读。</div>
+            </div>
+            <div class="lexicon-box">
+              <div class="lexicon-head">
+                <span id="lexiconTitle">📚 选择语义方向查看英文 Predicate</span>
+                <span>🔊 点击触发动画 + 朗读</span>
+              </div>
+              <div class="lexicon-chips" id="lexiconChips"></div>
+            </div>
+          </div>
+
+          <div class="card controls-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;font-weight:800;color:var(--muted);">
+              <span id="dirCountLabel">本小类语义方向</span>
+              <button class="icon-btn" id="resetStageBtn" style="padding:3px 10px;font-size:0.76rem;">重置舞台</button>
+            </div>
+            <div id="dirGroups"></div>
+            <div class="contrast-box" id="contrastBox"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-story">
+        <div class="card story-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2 style="margin:0;font-size:1.18rem;">📖 本小类串联记忆故事</h2>
+              <p style="margin:3px 0 0;color:var(--muted);font-size:0.86rem;">把本小类的方向串成一条记忆链，点击词块可跳回舞台演示。</p>
+            </div>
+            <button class="icon-btn" id="toggleClozeBtn">🙈 开启挖空挑战</button>
+          </div>
+          <div class="story-text" id="storyContainer"></div>
+          <div class="word-bank" id="wordBank" style="display:none;"></div>
+          <p id="storyTip" style="font-size:0.86rem;color:var(--muted);margin-top:12px;">点击故事里的任意词块可跳转舞台演示。</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-quiz">
+        <div class="card quiz-card" id="quizContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/taxonomy.js"></script>
+  <script src="data/sub_axes.js"></script>
+  <script src="data/nuances.js"></script>
+  <script src="data/stories.js"></script>
+  <script src="data/quizzes.js"></script>
+  <script src="js/primitives.js"></script>
+  <script src="js/kinetics.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/scene_01.js"></script>
+  <script src="js/scenes_02_04.js"></script>
+  <script src="js/scene_03.js"></script>
+  <script src="js/scenes_04_07.js"></script>
+  <script src="js/scenes_08_12.js"></script>
+  <script src="js/scenes_13_18.js"></script>
+  <script src="js/scenes_19_25.js"></script>
+  <script src="js/scenes_26_35.js"></script>
+  <script>
+    const DATA = window.TAXONOMY_DATA || [];
+
+    // Assign exact 01..35 sequential index in taxonomy order
+    let seq = 1;
+    DATA.forEach((cat) => {
+      cat.subs.forEach((sub) => {
+        sub.seq = String(seq++).padStart(2, "0");
+      });
+    });
+
+    const NUANCES = window.NUANCES || {};
+
+    const HANDCRAFTED_QUIZZES = window.HANDCRAFTED_QUIZZES || {};
+
+    let soundOn = true;
+    let activeCat = DATA[0];
+    let activeSub = DATA[0].subs[0];
+    let activeDir = activeSub.dirs[0];
+    let activeForm = activeDir.forms[0];
+    let lastTrigger = null;
+    let clozeMode = false;
+    let selectedBlankIdx = null;
+    const filledBlanks = {};
+    const engine = new StageEngine(document.getElementById("stageCanvas"));
+
+    function speakEn(text) {
+      if (!soundOn || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/\(.*?\)/g, "").trim();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = "en-US"; u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    document.getElementById("soundToggle").addEventListener("click", (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? "🔊 音效开" : "🔇 音效关";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function renderNav(filter = "") {
+      const tree = document.getElementById("navTree");
+      tree.innerHTML = "";
+      const q = filter.trim().toLowerCase();
+
+      DATA.forEach((cat) => {
+        const matchedSubs = cat.subs.filter((sub) => {
+          if (!q) return true;
+          if (sub.seq.includes(q) || cat.zh.includes(q) || sub.zh.includes(q) || sub.en.toLowerCase().includes(q)) return true;
+          return sub.dirs.some((d) => d.zh.includes(q) || d.en.toLowerCase().includes(q) || d.forms.some((f) => f.toLowerCase().includes(q)));
+        });
+        if (!matchedSubs.length) return;
+
+        const grp = document.createElement("div");
+        grp.className = "cat-group";
+        grp.innerHTML = `<div class="cat-head"><span>${cat.id} ${cat.zh}</span><span>${matchedSubs.length}</span></div>`;
+
+        matchedSubs.forEach((sub) => {
+          const btn = document.createElement("button");
+          btn.className = "sub-item" + (sub === activeSub ? " active" : "");
+          const star = window.SCENE_RENDERERS && window.SCENE_RENDERERS[sub.zh] ? "✨ " : "";
+          btn.innerHTML = `<span><span class="sub-num">${sub.seq}</span>${sub.zh}</span><small>${star}${sub.dirs.length}向</small>`;
+          btn.addEventListener("click", () => selectSubcategory(cat, sub));
+          grp.appendChild(btn);
+        });
+        tree.appendChild(grp);
+      });
+    }
+
+    document.getElementById("sideSearch").addEventListener("input", (e) => renderNav(e.target.value));
+
+    function selectSubcategory(cat, sub) {
+      activeCat = cat;
+      activeSub = sub;
+      activeDir = sub.dirs[0];
+      activeForm = activeDir.forms[0];
+      clozeMode = false;
+      Object.keys(filledBlanks).forEach((k) => delete filledBlanks[k]);
+
+      const totalForms = sub.dirs.reduce((s, d) => s + d.forms.length, 0);
+      document.getElementById("pageTitle").innerHTML = `${sub.seq} ${sub.zh} <span style="font-size:0.9rem;color:var(--muted);font-weight:600;">${sub.en}</span>`;
+      document.getElementById("pageDesc").textContent = `所属大类：${cat.id} ${cat.zh} · ${sub.dirs.length} 个语义方向 · ${totalForms} 个英文表达`;
+
+      renderNav(document.getElementById("sideSearch").value);
+      renderDirections();
+      triggerForm(activeDir, activeForm, false);
+      renderStory();
+      initQuiz();
+    }
+
+    const SUB_AXES = window.SUB_AXES || {};
+
+    const PALETTE = ["#16a34a", "#2563eb", "#d97706", "#7c3aed", "#0d9488", "#e11d48", "#475569"];
+
+    function renderDirections() {
+      const wrap = document.getElementById("dirGroups");
+      const contrastEl = document.getElementById("contrastBox");
+      wrap.innerHTML = "";
+      document.getElementById("dirCountLabel").textContent = `本小类共 ${activeSub.dirs.length} 个语义方向`;
+
+      const cfg = SUB_AXES[activeSub.zh];
+      const groups = cfg
+        ? cfg.groups
+        : [{ title: `🧭 ${activeSub.zh}（${activeSub.en}）`, dirs: activeSub.dirs.map((d) => d.zh) }];
+
+      groups.forEach((g) => {
+        const title = document.createElement("div");
+        title.className = "group-title";
+        title.textContent = g.title;
+        wrap.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "dir-grid";
+
+        g.dirs.forEach((dirZh) => {
+          const d = activeSub.dirs.find((x) => x.zh === dirZh);
+          if (!d) return;
+          const idx = activeSub.dirs.indexOf(d);
+          const accent = (cfg && cfg.colors[d.zh]) || PALETTE[idx % PALETTE.length];
+          const btn = document.createElement("button");
+          btn.className = "word-btn" + (d === activeDir ? " active-dir" : "");
+          btn.style.borderLeftColor = accent;
+          btn.innerHTML = `
+            <div class="top-row"><span>${d.zh}</span><span class="en-tag">${d.en}</span></div>
+            <div class="hint">${d.forms.slice(0, 3).join(" / ")}</div>
+          `;
+          btn.addEventListener("click", () => {
+            activeDir = d;
+            triggerForm(d, d.forms[0], true);
+            renderDirections();
+          });
+          grid.appendChild(btn);
+        });
+        wrap.appendChild(grid);
+      });
+
+      if (cfg && cfg.contrast) {
+        contrastEl.style.display = "block";
+        contrastEl.innerHTML = cfg.contrast;
+      } else {
+        contrastEl.style.display = "block";
+        contrastEl.innerHTML = `<strong>💡 记忆提示：</strong> 本小类包含 <b>${activeSub.dirs.map((d) => d.zh).join("、")}</b> ${activeSub.dirs.length} 个方向，点击左侧方向卡即可切换舞台动画与对应英文表达。`;
+      }
+    }
+
+    function renderLexiconChips() {
+      const chips = document.getElementById("lexiconChips");
+      chips.innerHTML = "";
+      document.getElementById("lexiconTitle").textContent = `📚 「${activeDir.zh} · ${activeDir.en}」英文表达（${activeDir.forms.length} 个）`;
+      activeDir.forms.forEach((f) => {
+        const btn = document.createElement("button");
+        btn.className = "en-chip" + (f === activeForm ? " active-en" : "");
+        const nuance = NUANCES[f] || `${activeDir.zh}表达`;
+        btn.innerHTML = `<span class="en-word">${f}</span><span class="en-nuance">${nuance}</span>`;
+        btn.addEventListener("click", () => triggerForm(activeDir, f, true));
+        chips.appendChild(btn);
+      });
+    }
+
+    function triggerForm(dir, form, speak = true) {
+      activeDir = dir;
+      activeForm = form;
+      lastTrigger = () => triggerForm(dir, form, speak);
+      if (speak) speakEn(form);
+
+      engine.trigger({
+        catId: activeCat.id,
+        subZh: activeSub.zh,
+        dirZh: dir.zh,
+        en: form,
+        isOnto: activeSub.zh === "存在状况"
+      });
+
+      document.getElementById("replayFxBtn").style.display = "inline-block";
+      document.getElementById("captionMain").textContent = `🎬 「${dir.zh}」→ ${form}`;
+      document.getElementById("captionSub").textContent = NUANCES[form]
+        ? `语感微差：${NUANCES[form]}（第 ${activeSub.seq} 小类：${activeSub.zh}）`
+        : `所属语义方向：${dir.zh} (${dir.en})，包含 ${dir.forms.length} 个常用英文表现形式。`;
+      renderLexiconChips();
+    }
+
+    document.getElementById("replayFxBtn").addEventListener("click", () => { if (lastTrigger) lastTrigger(); });
+    document.getElementById("resetStageBtn").addEventListener("click", () => {
+      engine.reset();
+      document.getElementById("replayFxBtn").style.display = "none";
+      document.getElementById("captionMain").textContent = "舞台已清空，请点击右侧任意语义方向。";
+    });
+
+    function getStoryParts() {
+      if (window.SUB_STORIES && window.SUB_STORIES[activeSub.zh]) {
+        return window.SUB_STORIES[activeSub.zh];
+      }
+      const parts = [{ t: `在「${activeSub.seq} ${activeSub.zh}」的剧场里，主角依次经历了：` }];
+      activeSub.dirs.forEach((d, idx) => {
+        parts.push({ kw: d.zh });
+        parts.push({ t: idx === activeSub.dirs.length - 1 ? "。" : "，接着走向 " });
+      });
+      return parts;
+    }
+
+    function renderStory() {
+      const parts = getStoryParts();
+      const container = document.getElementById("storyContainer");
+      const bank = document.getElementById("wordBank");
+      container.innerHTML = "";
+
+      parts.forEach((p, idx) => {
+        if (p.t) {
+          container.appendChild(document.createTextNode(p.t));
+        } else {
+          const span = document.createElement("span");
+          span.className = "kw-chip";
+          if (!clozeMode) {
+            span.textContent = p.kw;
+            span.addEventListener("click", () => {
+              const found = activeSub.dirs.find((d) => d.zh === p.kw);
+              if (found) {
+                document.querySelector('.tab-btn[data-tab="stage"]').click();
+                triggerForm(found, found.forms[0], true);
+                renderDirections();
+              }
+            });
+          } else if (filledBlanks[idx]) {
+            span.classList.add("correct");
+            span.textContent = filledBlanks[idx];
+          } else {
+            span.classList.add("blank");
+            if (selectedBlankIdx === idx) span.classList.add("selected-target");
+            span.textContent = "＿＿";
+            span.addEventListener("click", () => { selectedBlankIdx = idx; renderStory(); });
+          }
+          container.appendChild(span);
+        }
+      });
+
+      if (clozeMode) {
+        bank.style.display = "flex";
+        bank.innerHTML = "";
+        const used = new Set(Object.values(filledBlanks));
+        const words = activeSub.dirs.map((d) => d.zh).sort((a, b) => a.localeCompare(b, "zh"));
+        words.forEach((w) => {
+          const b = document.createElement("button");
+          b.className = "bank-btn";
+          b.textContent = w;
+          b.disabled = used.has(w);
+          b.addEventListener("click", () => {
+            if (selectedBlankIdx === null) selectedBlankIdx = parts.findIndex((x, i) => x.kw && !filledBlanks[i]);
+            if (selectedBlankIdx < 0) return;
+            if (parts[selectedBlankIdx].kw === w) {
+              filledBlanks[selectedBlankIdx] = w;
+              selectedBlankIdx = parts.findIndex((x, i) => x.kw && !filledBlanks[i]);
+              if (selectedBlankIdx < 0) selectedBlankIdx = null;
+              renderStory();
+            } else {
+              document.getElementById("storyTip").textContent = `「${w}」放这里不太对，再想想前后关系～`;
+            }
+          });
+          bank.appendChild(b);
+        });
+      } else {
+        bank.style.display = "none";
+      }
+    }
+
+    document.getElementById("toggleClozeBtn").addEventListener("click", (e) => {
+      clozeMode = !clozeMode;
+      Object.keys(filledBlanks).forEach((k) => delete filledBlanks[k]);
+      selectedBlankIdx = getStoryParts().findIndex((p) => p.kw);
+      e.target.textContent = clozeMode ? "👀 显示完整故事" : "🙈 开启挖空挑战";
+      renderStory();
+    });
+
+    let quizList = [], qIdx = 0, score = 0, answered = false;
+
+    function initQuiz() {
+      qIdx = 0; score = 0; answered = false;
+      if (HANDCRAFTED_QUIZZES[activeSub.zh]) {
+        quizList = HANDCRAFTED_QUIZZES[activeSub.zh];
+      } else {
+        quizList = activeSub.dirs.slice(0, 5).map((d) => {
+          const form = d.forms[Math.min(1, d.forms.length - 1)];
+          const distractors = activeSub.dirs.filter((x) => x !== d).slice(0, 3).map((x) => `${x.zh} (${x.en})`);
+          const correctOpt = `${d.zh} (${d.en})`;
+          const opts = [correctOpt, ...distractors].sort(() => Math.random() - 0.5);
+          return {
+            q: `在「${activeSub.seq} ${activeSub.zh}」中，英文表达 "${form}" 属于哪个语义方向？`,
+            opts,
+            ans: opts.indexOf(correctOpt),
+            exp: `"${form}" 属于「${d.zh} (${d.en})」，同组常见表达还有：${d.forms.slice(0, 4).join(", ")}。`
+          };
+        });
+      }
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
+      if (qIdx >= quizList.length) {
+        box.innerHTML = `<div style="text-align:center;padding:18px;">
+          <h3>🏆 「${activeSub.seq} ${activeSub.zh}」测验完成：${score} / ${quizList.length} 题</h3>
+          <button class="next-btn" onclick="initQuiz()">再测一次</button>
+        </div>`;
+        return;
+      }
+      const item = quizList[qIdx];
+      answered = false;
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--muted);font-weight:700;">
+          <span>「${activeSub.seq} ${activeSub.zh}」第 ${qIdx + 1} / ${quizList.length} 题</span><span>得分：${score}</span>
+        </div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-options">${item.opts.map((o, i) => `<button class="opt-btn" data-i="${i}">${o}</button>`).join("")}</div>
+        <div class="quiz-feedback" id="qFeedback"></div>
+        <button class="next-btn" id="qNextBtn" style="display:none;">${qIdx === quizList.length - 1 ? "查看结果" : "下一题 →"}</button>
+      `;
+      box.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+          const pick = Number(btn.dataset.i);
+          const fb = document.getElementById("qFeedback");
+          if (pick === item.ans) { score++; btn.classList.add("right"); fb.innerHTML = `<strong>✅ 正确！</strong> ${item.exp}`; }
+          else { btn.classList.add("wrong"); box.querySelector(`.opt-btn[data-i="${item.ans}"]`).classList.add("right"); fb.innerHTML = `<strong>💡 解析：</strong> ${item.exp}`; }
+          fb.classList.add("show");
+          document.getElementById("qNextBtn").style.display = "inline-block";
+        });
+      });
+      document.getElementById("qNextBtn").addEventListener("click", () => { qIdx++; renderQuiz(); });
+    }
+
+    selectSubcategory(DATA[0], DATA[0].subs[0]);
+  </script>
+</body>
+</html>
