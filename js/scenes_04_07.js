@@ -83,8 +83,14 @@
         P.drawRain(ctx, eng.t, 0, 600, 30, 204, "rgba(148,163,184,0.32)", 16, -24);
         eng.drawFlame(300, 168, 1, 1, 1, { mood: "calm" });
       } else if (fx === "stay") {
-        ctx.fillStyle = "#0d9488"; ctx.beginPath(); ctx.roundRect(245, 196, 110, 12, 6); ctx.fill();
-        eng.drawFlame(300, 168 + bob * 0.3, 1, 1, 1, { mood: "happy" });
+        // Cozy glowing hearth mat underfoot; a beckoning dotted path fades on the right as flame happily settles in & stays
+        ctx.fillStyle = "#0d9488"; ctx.beginPath(); ctx.roundRect(242, 194, 116, 14, 7); ctx.fill();
+        P.drawRipple(ctx, 300, 172, 42 + Math.sin(eng.t * 3) * 4, "45,212,191", 0.45, 2);
+        const fade = Math.max(0.15, 1 - prog * 0.8);
+        ctx.strokeStyle = `rgba(148,163,184,${fade})`; ctx.setLineDash([4, 4]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(390, 166); ctx.lineTo(468, 166); ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(458, 158); ctx.lineTo(468, 166); ctx.lineTo(458, 174); ctx.stroke();
+        eng.drawFlame(300, 166 + bob * 0.35, 1.02, 0.96, 1, { mood: "happy", lookX: p < 0.4 ? 2.5 : 0 });
       } else if (fx === "keep (adj)") {
         // Protective thermal glass dome repels cold wind streaks
         P.drawRain(ctx, eng.t, 40, 560, 0, 202, "rgba(125,211,252,0.35)", 14, -14);
