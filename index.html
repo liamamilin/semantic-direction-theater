@@ -384,6 +384,29 @@
     .quiz-feedback { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); display: none; }
     .quiz-feedback.show { display: block; }
     .next-btn { margin-top: 14px; border: none; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+
+    .guide-panel {
+      margin-top: 18px; padding: 20px 22px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .guide-kicker { color: var(--accent); font-size: .76rem; font-weight: 900; letter-spacing: .04em; }
+    .guide-title { margin: 3px 0 7px; font-size: 1.2rem; }
+    .guide-definition { font-size: .96rem; line-height: 1.8; max-width: 900px; }
+    .guide-meta { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+    .guide-meta-card { background: #faf6ee; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .guide-meta-card strong { display:block; font-size:.78rem; color:var(--muted); margin-bottom:4px; }
+    .guide-meta-card span { font-size:.87rem; line-height:1.65; }
+    .guide-examples { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
+    .guide-example { border:1px solid var(--line); border-radius:12px; padding:13px 15px; background:#fffdf9; }
+    .guide-example .sentence { font:700 1rem Georgia,serif; line-height:1.55; }
+    .guide-example .translation { color:var(--muted); font-size:.85rem; margin-top:3px; }
+    .guide-example .why { font-size:.85rem; line-height:1.7; margin-top:8px; }
+    .guide-bottom { margin-top:14px; padding:12px 15px; border-radius:12px; background:var(--surface-2); font-size:.85rem; line-height:1.75; }
+    .guide-expression { margin-top:14px; border-top:1px solid var(--line); padding-top:13px; }
+    .guide-expression h3 { margin:0 0 6px; font-size:.98rem; }
+    .guide-expression p { margin:4px 0; font-size:.87rem; line-height:1.7; }
+    @media(max-width:760px) { .guide-meta,.guide-examples { grid-template-columns:1fr; } }
+
   </style>
 </head>
 <body>
@@ -442,6 +465,15 @@
             <div class="contrast-box" id="contrastBox"></div>
           </div>
         </div>
+        <section class="guide-panel" id="directionGuide" aria-live="polite">
+          <div class="guide-kicker">SEMANTIC GUIDE · 语义认知</div>
+          <h2 class="guide-title" id="guideTitle">选择一个语义方向</h2>
+          <div class="guide-definition" id="guideDefinition">这里将解释这个方向表达的核心事件、参与者关系，以及它与相邻方向的边界。</div>
+          <div class="guide-meta" id="guideMeta"></div>
+          <div class="guide-examples" id="guideExamples"></div>
+          <div class="guide-bottom" id="guideContrast"></div>
+          <div class="guide-expression" id="expressionGuide"></div>
+        </section>
       </section>
 
       <section class="panel" id="panel-story">
@@ -468,6 +500,7 @@
   <script src="data/taxonomy.js"></script>
   <script src="data/sub_axes.js"></script>
   <script src="data/nuances.js"></script>
+  <script src="data/direction_guides.js"></script>
   <script src="data/stories.js"></script>
   <script src="data/quizzes.js"></script>
   <script src="js/primitives.js"></script>
@@ -659,6 +692,7 @@
         wrap.appendChild(grid);
       });
 
+      renderDirectionGuide();
       if (cfg && cfg.contrast) {
         contrastEl.style.display = "block";
         contrastEl.innerHTML = cfg.contrast;
@@ -702,6 +736,36 @@
         ? `语感微差：${NUANCES[form]}（第 ${activeSub.seq} 小类：${activeSub.zh}）`
         : `所属语义方向：${dir.zh} (${dir.en})，包含 ${dir.forms.length} 个常用英文表现形式。`;
       renderLexiconChips();
+      renderDirectionGuide();
+    }
+
+    function renderDirectionGuide() {
+      const guide = (window.DIRECTION_GUIDES || {})[activeDir.zh];
+      const title = document.getElementById("guideTitle");
+      const definition = document.getElementById("guideDefinition");
+      const meta = document.getElementById("guideMeta");
+      const examples = document.getElementById("guideExamples");
+      const contrast = document.getElementById("guideContrast");
+      const expression = document.getElementById("expressionGuide");
+      title.textContent = `${activeDir.zh} · ${activeDir.en}`;
+      if (!guide) {
+        definition.textContent = `这个方向收录了 ${activeDir.forms.length} 个英文表达：${activeDir.forms.join("、")}。当前方向的系统讲解正在补充中；已有的语感微差可先点击上方任意英文表达查看。`;
+        meta.innerHTML = "";
+        examples.innerHTML = "";
+        contrast.textContent = "内容状态：待编写。这里不会用未经核验的自动例句冒充完整讲解。";
+      } else {
+        definition.textContent = guide.definition;
+        meta.innerHTML = [
+          ["语义结构", guide.structure],
+          ["观察重点", guide.focus],
+          ["典型场景", guide.context]
+        ].map(([k,v]) => `<div class="guide-meta-card"><strong>${k}</strong><span>${v}</span></div>`).join("");
+        examples.innerHTML = guide.examples.map(x => `<article class="guide-example"><div class="sentence">${x.en}</div><div class="translation">${x.zh}</div><div class="why">${x.note}</div></article>`).join("");
+        contrast.textContent = "边界与辨析：" + guide.contrast;
+      }
+      const nuance = (window.NUANCES || {})[activeForm] || "暂无单独的语感微差说明。";
+      const item = guide && guide.forms ? guide.forms[activeForm] : null;
+      expression.innerHTML = `<h3>当前表达：<span style="font-family:Georgia,serif">${activeForm}</span></h3><p><b>语感提示：</b>${nuance}</p>${item ? `<p><b>表达机制：</b>${item.mechanism}</p><p><b>典型句型：</b><code>${item.pattern}</code></p><p><b>例句：</b><span style="font-family:Georgia,serif;font-weight:700">${item.en}</span> — ${item.zh}</p><p><b>为什么这样用：</b>${item.note}</p>` : ""}`;
     }
 
     document.getElementById("replayFxBtn").addEventListener("click", () => { if (lastTrigger) lastTrigger(); });
