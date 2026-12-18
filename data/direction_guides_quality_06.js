@@ -152,7 +152,7 @@ window.DIRECTION_GUIDES = Object.assign(window.DIRECTION_GUIDES || {}, {
         "zh": "两名法官不同意法院的多数意见。",
         "note": "正式用语，常用于司法、学术、政治或组织决策。"
       },
-      "take issue with": {
+      "take issue": {
         "mechanism": "针对某个具体说法、做法或判断提出异议，指出其问题。",
         "pattern": "take issue with + 人 / 说法 / 做法",
         "en": "I take issue with the assumption that higher spending always improves outcomes.",
