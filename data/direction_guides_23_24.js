@@ -1,184 +1,184 @@
-// Batch 11: Communication and speech acts (24 directions).
+// Batch 11: Communication and speech acts — first three directions rewritten with independent examples and patterns.
 window.DIRECTION_GUIDES = Object.assign(window.DIRECTION_GUIDES || {}, {
   "陈述": {
-    "definition": "把信息、观点或事实用语言表达出来，重点是把内容呈现给听者，而不必然要求对方相信。",
-    "structure": "说话者 → 组织命题 / 信息 → 听者获得内容",
-    "focus": "区分日常说、正式陈述、向某人转告、顺带评论，以及谨慎指出某项事实。",
-    "context": "say 是一般说；state 正式明确陈述；tell 强调告诉接收者；remark 是评论；note 是指出或注意到。",
-    "contrast": "say 是一般说；state 正式明确陈述；tell 强调告诉接收者；remark 是评论；note 是指出或注意到。",
+    "definition": "说话者把命题、信息或观察用语言呈现给听者。陈述的核心是提供内容，不自动意味着内容已被证实，也不必然要求听者接受。",
+    "structure": "说话者 → 组织命题 / 信息 → 听者获得可判断的内容",
+    "focus": "say 通用地说出内容；state 正式明确陈述；tell 把信息传给接收者；remark 顺带评论；note 指出或记录值得注意的事实。",
+    "context": "普通转述用 say；正式声明用 state；明确接收者用 tell；插入评论用 remark；报告或说明中指出事实用 note。",
+    "contrast": "say 关注说出的内容，tell 通常需要接收者；state 更正式；remark 往往是补充评论；note 常带记录、提醒或指出事实的功能。",
     "examples": [
       {
         "en": "She said that the meeting had been postponed.",
         "zh": "她说会议已经延期。",
-        "note": "say 聚焦说出的内容。"
+        "note": "say 可直接接 that 从句。"
       },
       {
         "en": "The report notes a sharp decline in revenue.",
         "zh": "报告指出收入大幅下降。",
-        "note": "note 常用于书面材料中指出事实。"
+        "note": "note 常用于书面材料中记录或指出事实。"
       }
     ],
     "forms": {
       "say": {
-        "mechanism": "直接表达说出的内容，常用 say that 或 say something to someone。",
-        "pattern": "say + 内容 / 接收者 / 言语对象",
+        "mechanism": "把话语内容表达出来，通常关注说了什么，而非听者是谁。",
+        "pattern": "say + words / that-clause; say sth to sb",
         "en": "She said that the meeting had been postponed.",
         "zh": "她说会议已经延期。",
-        "note": "say 聚焦说出的内容。"
+        "note": "say 后可接内容；若指出听者，用 say sth to sb。"
       },
       "state": {
-        "mechanism": "正式、清楚地陈述事实、立场或规则。",
-        "pattern": "state + 内容 / 接收者 / 言语对象",
-        "en": "She said that the meeting had been postponed.",
-        "zh": "她说会议已经延期。",
-        "note": "say 聚焦说出的内容。"
+        "mechanism": "以明确、正式的方式陈述事实、立场、规则或结论。",
+        "pattern": "state + fact / position / that-clause",
+        "en": "The contract states that payment is due within thirty days.",
+        "zh": "合同规定款项应在三十天内支付。",
+        "note": "state 常用于文件、声明和正式场合，语气比 say 更正式。"
       },
       "tell": {
-        "mechanism": "把信息传达给某个接收者，通常需要 tell someone。",
-        "pattern": "tell + 内容 / 接收者 / 言语对象",
-        "en": "She said that the meeting had been postponed.",
-        "zh": "她说会议已经延期。",
-        "note": "say 聚焦说出的内容。"
+        "mechanism": "把信息传达给特定接收者，突出信息到达谁那里。",
+        "pattern": "tell + person + sth / tell + person + that-clause",
+        "en": "Please tell the team that the deadline has changed.",
+        "zh": "请告诉团队截止日期已经改变。",
+        "note": "tell 通常要有接收者；不能照搬 say 的结构说 tell that...。"
       },
       "remark": {
-        "mechanism": "在谈话中顺带评论或发表简短看法。",
-        "pattern": "remark + 内容 / 接收者 / 言语对象",
-        "en": "She said that the meeting had been postponed.",
-        "zh": "她说会议已经延期。",
-        "note": "say 聚焦说出的内容。"
+        "mechanism": "在谈话中插入简短观察或评论，通常不是系统性陈述。",
+        "pattern": "remark + that-clause; remark on / about sth",
+        "en": "He remarked that the room seemed unusually quiet.",
+        "zh": "他评论说房间似乎异常安静。",
+        "note": "常用于顺带发表观察；可用 remark on/about 引出评论主题。"
       },
       "note": {
-        "mechanism": "指出、记录或提醒注意某个事实，常见于报告。",
-        "pattern": "note + 内容 / 接收者 / 言语对象",
-        "en": "She said that the meeting had been postponed.",
-        "zh": "她说会议已经延期。",
-        "note": "say 聚焦说出的内容。"
+        "mechanism": "指出、记录或提醒读者注意某项事实，常见于报告、说明和学术文本。",
+        "pattern": "note + noun / that-clause",
+        "en": "The report notes a sharp decline in revenue.",
+        "zh": "报告指出收入大幅下降。",
+        "note": "note 常带记录或提示意味，不等同于一般口头说话。"
       }
     }
   },
   "断言": {
-    "definition": "说话者明确提出某个命题，并把它作为真实或成立的主张。断言比一般陈述承担更强的立场或责任。",
-    "structure": "说话者 → 提出命题 → 对命题真实性 / 立场作出承诺",
-    "focus": "区分提出主张、坚定声称、持续坚持观点、辩论中论证，以及正式确认某事属实。",
-    "context": "claim 提出主张；assert 强调明确断言；maintain 表示持续坚持；contend 常带论辩意味；allege 是未经证实的指称；affirm 是肯定确认。",
-    "contrast": "claim 提出主张；assert 强调明确断言；maintain 表示持续坚持；contend 常带论辩意味；allege 是未经证实的指称；affirm 是肯定确认。",
+    "definition": "说话者提出一个命题，并把它作为真实或成立的主张。不同表达体现确定程度、论证立场、持续坚持或证据状态。",
+    "structure": "说话者 → 提出命题 → 对命题真实性或立场承担不同程度的承诺",
+    "focus": "claim 提出主张；assert 坚定断言；maintain 在质疑中坚持；contend 提出论辩性观点；allege 提出未证实指控；affirm 肯定确认。",
+    "context": "中性转述主张用 claim；强调坚定立场用 assert；强调持续坚持用 maintain；正式论证用 contend；法律或争议中未证实指控用 allege；确认事实或承诺用 affirm。",
+    "contrast": "claim 不保证主张属实；assert 强调说话者确信；maintain 有持续坚持意味；contend 常带论证；allege 明示尚未证实；affirm 是肯定确认而非提出指控。",
     "examples": [
       {
-        "en": "The company claims that the product is safe.",
-        "zh": "公司声称产品是安全的。",
-        "note": "claim 表达主张，但不保证主张属实。"
+        "en": "The company claims that the device uses less energy.",
+        "zh": "公司声称这款设备耗能更低。",
+        "note": "claim 转述主张，但不替其真实性背书。"
       },
       {
-        "en": "She maintained that the figures were accurate.",
-        "zh": "她坚持认为这些数字准确。",
-        "note": "maintain 突出持续坚持某个观点。"
+        "en": "The researchers maintain that the effect is reproducible.",
+        "zh": "研究人员坚持认为这一效应可以复现。",
+        "note": "maintain 突出面对质疑仍持续坚持。"
       }
     ],
     "forms": {
       "claim": {
-        "mechanism": "提出一个有待验证的主张，常保留事实是否成立的距离。",
-        "pattern": "claim + 内容 / 接收者 / 言语对象",
-        "en": "The company claims that the product is safe.",
-        "zh": "公司声称产品是安全的。",
-        "note": "claim 表达主张，但不保证主张属实。"
+        "mechanism": "提出一个有待核实的主张，表达者与命题真实性之间保留一定距离。",
+        "pattern": "claim + that-clause / claim to do / claim sth",
+        "en": "The company claims that the device uses less energy.",
+        "zh": "公司声称这款设备耗能更低。",
+        "note": "claim 常用于转述主张，不暗示主张已经被证明。"
       },
       "assert": {
-        "mechanism": "明确而坚定地断言，强调说话者的立场。",
-        "pattern": "assert + 内容 / 接收者 / 言语对象",
-        "en": "The company claims that the product is safe.",
-        "zh": "公司声称产品是安全的。",
-        "note": "claim 表达主张，但不保证主张属实。"
+        "mechanism": "明确而有力地断言某事成立，强调说话者的确定立场。",
+        "pattern": "assert + that-clause / assert sth",
+        "en": "The report asserts that the policy caused the decline.",
+        "zh": "报告断言这项政策导致了下降。",
+        "note": "assert 比 claim 更强调坚定表达，但仍不代表事实必然正确。"
       },
       "maintain": {
-        "mechanism": "在质疑或争论中持续坚持某个观点。",
-        "pattern": "maintain + 内容 / 接收者 / 言语对象",
-        "en": "The company claims that the product is safe.",
-        "zh": "公司声称产品是安全的。",
-        "note": "claim 表达主张，但不保证主张属实。"
+        "mechanism": "在争论或质疑中持续坚持某个说法或立场。",
+        "pattern": "maintain + that-clause",
+        "en": "The researchers maintain that the effect is reproducible.",
+        "zh": "研究人员坚持认为这一效应可以复现。",
+        "note": "突出立场持续不变，常用于争议语境。"
       },
       "contend": {
-        "mechanism": "提出需要论证的观点，常用于辩论或正式讨论。",
-        "pattern": "contend + 内容 / 接收者 / 言语对象",
-        "en": "The company claims that the product is safe.",
-        "zh": "公司声称产品是安全的。",
-        "note": "claim 表达主张，但不保证主张属实。"
+        "mechanism": "提出需要论证的观点，常见于学术、法律或正式辩论。",
+        "pattern": "contend + that-clause / contend that...",
+        "en": "The authors contend that existing metrics overlook long-term costs.",
+        "zh": "作者认为现有指标忽略了长期成本。",
+        "note": "比 claim 更具论辩性，常隐含需要理由或证据支持。"
       },
       "allege": {
-        "mechanism": "提出尚未证实的指控或说法。",
-        "pattern": "allege + 内容 / 接收者 / 言语对象",
-        "en": "The company claims that the product is safe.",
-        "zh": "公司声称产品是安全的。",
-        "note": "claim 表达主张，但不保证主张属实。"
+        "mechanism": "提出尚未证实的指控或不利说法，常涉及争议或法律事件。",
+        "pattern": "allege + that-clause / allege sth against sb",
+        "en": "Prosecutors allege that the records were altered before the audit.",
+        "zh": "检方指称这些记录在审计前遭到篡改。",
+        "note": "allege 特别提示这是指称，不应写成已证实事实。"
       },
       "affirm": {
-        "mechanism": "肯定、确认某事实或立场。",
-        "pattern": "affirm + 内容 / 接收者 / 言语对象",
-        "en": "The company claims that the product is safe.",
-        "zh": "公司声称产品是安全的。",
-        "note": "claim 表达主张，但不保证主张属实。"
+        "mechanism": "明确肯定或确认某项事实、立场、权利或承诺。",
+        "pattern": "affirm + noun / that-clause",
+        "en": "The court affirmed that the original ruling would stand.",
+        "zh": "法院确认原判继续有效。",
+        "note": "affirm 是肯定确认，语义方向不同于 allegation。"
       }
     }
   },
   "描述": {
-    "definition": "通过语言选择特征、细节和关系，让听者形成对对象的表征。",
-    "structure": "对象 → 选择特征 / 细节 → 语言呈现 → 听者形成表象",
-    "focus": "区分直接描写、刻画形象、视觉呈现、归纳特征、概述轮廓和简略勾勒。",
-    "context": "describe 通用描述；portray 刻画形象；depict 具体呈现；characterize 概括特征；outline 勾勒要点；sketch 简略描绘。",
-    "contrast": "describe 通用描述；portray 刻画形象；depict 具体呈现；characterize 概括特征；outline 勾勒要点；sketch 简略描绘。",
+    "definition": "通过语言选择对象的特征、细节、结构或形象，使听者形成关于对象的表征。不同动词决定呈现角度和细节密度。",
+    "structure": "对象 → 选择特征 / 细节 / 视角 → 语言呈现 → 听者形成表征",
+    "focus": "describe 通用描述；portray 刻画人物或情境；depict 具体描绘；characterize 概括性质；outline 勾勒主要结构；sketch 简略勾画。",
+    "context": "日常或客观描述用 describe；呈现人物形象或社会情境用 portray；绘画、图像或文字呈现用 depict；归纳典型特征用 characterize；概述结构用 outline；快速简述用 sketch。",
+    "contrast": "describe 范围最广；portray 带有视角和塑造；depict 强调呈现画面；characterize 回答“有什么特征”；outline 只给骨架；sketch 强调简略、不展开。",
     "examples": [
       {
-        "en": "The witness described the suspect.",
-        "zh": "目击者描述了嫌疑人的特征。",
-        "note": "describe 是最通用的描述。"
+        "en": "The witness described the vehicle in detail.",
+        "zh": "目击者详细描述了那辆车。",
+        "note": "describe 可中性地呈现具体特征。"
       },
       {
-        "en": "The film portrays life in a small town.",
-        "zh": "这部电影描绘了小镇生活。",
-        "note": "portray 强调塑造呈现某种形象。"
+        "en": "The documentary portrays life in a remote fishing village.",
+        "zh": "这部纪录片描绘了偏远渔村的生活。",
+        "note": "portray 强调通过选择的视角塑造整体形象。"
       }
     ],
     "forms": {
       "describe": {
-        "mechanism": "通过语言呈现对象的特征和细节。",
-        "pattern": "describe + 内容 / 接收者 / 言语对象",
-        "en": "The witness described the suspect.",
-        "zh": "目击者描述了嫌疑人的特征。",
-        "note": "describe 是最通用的描述。"
+        "mechanism": "用语言呈现对象的特征、细节或经历，范围最通用。",
+        "pattern": "describe + person / thing; describe sth to sb",
+        "en": "The witness described the vehicle in detail.",
+        "zh": "目击者详细描述了那辆车。",
+        "note": "describe 可接对象；不要说 describe about。"
       },
       "portray": {
-        "mechanism": "塑造或呈现某人、群体或情境的形象。",
-        "pattern": "portray + 内容 / 接收者 / 言语对象",
-        "en": "The witness described the suspect.",
-        "zh": "目击者描述了嫌疑人的特征。",
-        "note": "describe 是最通用的描述。"
+        "mechanism": "通过特定视角和细节塑造人物、群体或情境的形象。",
+        "pattern": "portray + person / situation / life as...",
+        "en": "The documentary portrays life in a remote fishing village.",
+        "zh": "这部纪录片描绘了偏远渔村的生活。",
+        "note": "portray 常涉及呈现者的视角，不是完全无立场的罗列。"
       },
       "depict": {
-        "mechanism": "较具体地描绘场景、人物或事件。",
-        "pattern": "depict + 内容 / 接收者 / 言语对象",
-        "en": "The witness described the suspect.",
-        "zh": "目击者描述了嫌疑人的特征。",
-        "note": "describe 是最通用的描述。"
+        "mechanism": "把对象以视觉图像或具体文字场景呈现出来。",
+        "pattern": "depict + scene / person / event",
+        "en": "The mural depicts workers rebuilding the city after the flood.",
+        "zh": "这幅壁画描绘了洪水后工人重建城市的场景。",
+        "note": "常见于绘画、照片、电影或生动的文字呈现。"
       },
       "characterize": {
-        "mechanism": "概括某对象的典型特征或性质。",
-        "pattern": "characterize + 内容 / 接收者 / 言语对象",
-        "en": "The witness described the suspect.",
-        "zh": "目击者描述了嫌疑人的特征。",
-        "note": "describe 是最通用的描述。"
+        "mechanism": "指出某人或某事具有哪些典型性质，强调归纳其特征。",
+        "pattern": "characterize A as B; A be characterized by B",
+        "en": "The study characterizes the region as economically diverse.",
+        "zh": "这项研究将该地区描述为经济结构多样。",
+        "note": "常用 characterize A as B 或 be characterized by。"
       },
       "outline": {
-        "mechanism": "只勾勒主要结构和要点，不展开全部细节。",
-        "pattern": "outline + 内容 / 接收者 / 言语对象",
-        "en": "The witness described the suspect.",
-        "zh": "目击者描述了嫌疑人的特征。",
-        "note": "describe 是最通用的描述。"
+        "mechanism": "只呈现主要部分、步骤或论点的框架，不展开全部细节。",
+        "pattern": "outline + plan / argument / process",
+        "en": "The proposal outlines three stages of implementation.",
+        "zh": "这份提案概述了实施的三个阶段。",
+        "note": "outline 强调结构骨架和重点，细节通常留待后文。"
       },
       "sketch": {
-        "mechanism": "简要勾勒轮廓，细节较少。",
-        "pattern": "sketch + 内容 / 接收者 / 言语对象",
-        "en": "The witness described the suspect.",
-        "zh": "目击者描述了嫌疑人的特征。",
-        "note": "describe 是最通用的描述。"
+        "mechanism": "用少量笔墨快速勾勒对象或观点，提供初步轮廓而非完整描述。",
+        "pattern": "sketch + outline / profile / idea",
+        "en": "In the introduction, the author sketches the history of the debate.",
+        "zh": "作者在引言中简要勾勒了这场争论的历史。",
+        "note": "sketch 可指绘制草图，也可比喻简略概述。"
       }
     }
   },
