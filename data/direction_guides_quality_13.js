@@ -194,7 +194,7 @@ window.DIRECTION_GUIDES = Object.assign(window.DIRECTION_GUIDES || {}, {
         "zh": "他轻轻抚摸着那只老狗的头。",
         "note": "强调平滑、连续的抚摸动作；与 tap（轻拍）不同。"
       },
-      "handle": {
+      "handle (an object)": {
         "mechanism": "用手拿取、控制或操作某个对象，重点是处理过程而非单纯接触。",
         "pattern": "handle + 工具 / 设备 / 材料",
         "en": "The technician handled the optical sensor with clean gloves.",
