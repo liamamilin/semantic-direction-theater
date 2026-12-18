@@ -1,184 +1,177 @@
-// Batch 10A: Comparison directions repaired with expression-specific examples, syntax and distinctions.
+// Batch 10B: Comparison directions — exceedance, shortfall and suitability rewritten.
 window.DIRECTION_GUIDES = Object.assign(window.DIRECTION_GUIDES || {}, {
-  "相似": {
-    "definition": "两个对象在选定特征上相同或接近，但并不因此成为同一个对象。判断相似必须说明比较维度。",
-    "structure": "对象 A + 对象 B → 选定特征 → 发现共同点 / 相近程度",
-    "focus": "resemble 直接说明相像；be like 作宽泛类比；be similar to 明示相似关系；take after 描述亲属间特征传承；look like 聚焦外观；smack of 指带有某种意味。",
-    "context": "比较一般特征用 resemble / be similar to；类比性质用 be like；谈亲属相似用 take after；谈外观用 look like；表达令人联想到某种性质时用 smack of。",
-    "contrast": "resemble 是及物动词，后面直接接对象；be similar to 用 to；take after 通常用于亲属；look like 侧重视觉；smack of 常带评价或怀疑意味。",
+  "超过": {
+    "definition": "对象 A 在明确尺度上高于对象 B，可能涉及数量、速度、能力、成绩或影响力。",
+    "structure": "对象 A + 参照对象 B → 选定尺度 → A 高于 B / 超出边界",
+    "focus": "exceed 超出限额或标准；surpass 超越水平或成就；outdo 在表现上胜过；outstrip 在速度或增长上甩开；go beyond 超出范围；top 超过纪录或排名。",
+    "context": "数字和限制用 exceed；水平和成就用 surpass；竞争表现用 outdo；增长和发展速度用 outstrip；突破范围用 go beyond；纪录、榜单和数值用 top。",
+    "contrast": "exceed 强调越过参照线；surpass 强调水平更高；outdo 常带竞争意味；outstrip 强调拉开差距；go beyond 可指抽象边界；top 常接纪录、排名或数值。",
     "examples": [
       {
-        "en": "The two algorithms resemble each other in how they handle missing data.",
-        "zh": "这两种算法在处理缺失数据的方式上很相似。",
-        "note": "resemble 直接连接比较对象。"
+        "en": "Demand exceeded supply for the third month in a row.",
+        "zh": "需求连续第三个月超过供给。",
+        "note": "exceed 常用于数值、限额和标准。"
       },
       {
-        "en": "Maya takes after her mother, especially in the way she laughs.",
-        "zh": "玛雅很像她母亲，尤其是笑起来的样子。",
-        "note": "take after 常描述亲属间继承来的特征。"
+        "en": "Online sales are growing so quickly that they are outstripping the company's forecasts.",
+        "zh": "线上销售增长太快，已经超过了公司的预测。",
+        "note": "outstrip 强调增长或进展上甩开参照对象。"
       }
     ],
     "forms": {
-      "resemble": {
-        "mechanism": "指出两个对象在某些特征上相像。",
-        "pattern": "A resemble(s) B (in + aspect)",
-        "en": "The two algorithms resemble each other in how they handle missing data.",
-        "zh": "这两种算法在处理缺失数据的方式上很相似。",
-        "note": "resemble 后直接接宾语，不加 to。"
+      "exceed": {
+        "mechanism": "超过规定数量、限额、标准或预期边界。",
+        "pattern": "A exceed(s) B (limit / amount / expectation)",
+        "en": "Demand exceeded supply for the third month in a row.",
+        "zh": "需求连续第三个月超过供给。",
+        "note": "常接 limit、budget、capacity、expectations 等参照项。"
       },
-      "be like": {
-        "mechanism": "把对象放在另一对象旁边作宽泛类比，可比较性质、行为或感觉。",
-        "pattern": "A be like B",
-        "en": "Working with this team is like solving a puzzle together.",
-        "zh": "和这个团队一起工作，就像共同解一道谜题。",
-        "note": "be like 可作类比；What is it like? 是询问特征。"
+      "surpass": {
+        "mechanism": "在水平、成绩、能力或影响上超过既有对象。",
+        "pattern": "A surpass(es) B / surpass expectations",
+        "en": "Her latest results surpassed those of every other candidate.",
+        "zh": "她最近的成绩超过了其他所有候选人。",
+        "note": "常用于成就、表现、水平或期待。"
       },
-      "be similar to": {
-        "mechanism": "明确说明两个对象在某些方面相似，同时允许其他方面不同。",
-        "pattern": "A be similar to B (in + aspect)",
-        "en": "This year's model is similar to last year's in size, but its battery lasts longer.",
-        "zh": "今年的型号在尺寸上与去年的相似，但电池续航更长。",
-        "note": "固定结构 similar to；用 in 指明相似维度。"
+      "outdo": {
+        "mechanism": "在某项行动或表现上做得比另一个人更好。",
+        "pattern": "A outdo(es) B (in + activity)",
+        "en": "Neither team could outdo the other in the final round.",
+        "zh": "最后一轮中，两支队伍谁也没能胜过对方。",
+        "note": "常用于人与团队的表现比较，带竞争色彩。"
       },
-      "take after": {
-        "mechanism": "表示某人的外貌、性格或行为像家庭成员，暗含特征传承。",
-        "pattern": "person take(s) after family member",
-        "en": "Leo takes after his grandfather in both patience and humor.",
-        "zh": "利奥在耐心和幽默感上都像他的祖父。",
-        "note": "通常用于亲属间，不用于产品之间。"
+      "outstrip": {
+        "mechanism": "在速度、增长、规模或进展上迅速超过对手，使差距拉大。",
+        "pattern": "A outstrip(s) B (in + speed / growth)",
+        "en": "Online sales are outstripping the company's forecasts.",
+        "zh": "线上销售正在超过公司的预测。",
+        "note": "常见于增长率、需求、供给、竞争者和预测。"
       },
-      "look like": {
-        "mechanism": "依据可见外观判断相像，也可表示某事看起来可能发生。",
-        "pattern": "A look(s) like B",
-        "en": "From a distance, the new building looks like a ship.",
-        "zh": "从远处看，这座新建筑像一艘船。",
-        "note": "主要强调视觉外观；look like it will rain 则表示看起来似乎要下雨。"
+      "go beyond": {
+        "mechanism": "越过既定范围、标准、角色或预期，不局限于数量比较。",
+        "pattern": "A go(es) beyond B",
+        "en": "The investigation went beyond the original question and uncovered a wider problem.",
+        "zh": "调查超出了最初的问题范围，并发现了一个更广泛的问题。",
+        "note": "强调边界被突破，不一定意味着数值更大。"
       },
-      "smack of": {
-        "mechanism": "某事带有令人联想到某种性质的迹象，常含批评或怀疑意味。",
-        "pattern": "A smack(s) of + abstract noun",
-        "en": "His sudden generosity smacks of an attempt to win approval.",
-        "zh": "他突然表现出的慷慨带有试图博取认可的意味。",
-        "note": "常用于带评价的判断，不是中性的外貌相似。"
+      "top": {
+        "mechanism": "达到或超过某个纪录、排名、数值或清单中的最高位置。",
+        "pattern": "A top(s) + number / record / ranking",
+        "en": "The video topped ten million views in its first week.",
+        "zh": "这条视频在第一周的播放量就超过了一千万。",
+        "note": "常接数字、榜单、纪录；也可表示位居榜首。"
       }
     }
   },
-  "相异": {
-    "definition": "两个对象在选定维度上不相同。差异可以是数值变化、性质分歧、发展方向分叉，也可以是整体上不像。",
-    "structure": "对象 A + 对象 B → 选定比较维度 → 识别不一致 / 偏离 / 对照",
-    "focus": "differ from 表示一般差异；vary 表示对象或条件间有变化；diverge 强调方向逐渐分开；contrast with 通过并置凸显差异；be unlike 表示不像。",
-    "context": "一般差异用 differ from；数值或情况不一用 vary；路线、观点分叉用 diverge；突出对照用 contrast with；直说性质不像用 be unlike。",
-    "contrast": "differ from 是中性差异；vary 可表示范围内变化；diverge 强调从共同起点分开；contrast with 强调对照效果；unlike 可作介词直接引出比较对象。",
+  "不及": {
+    "definition": "对象 A 在某个尺度上低于对象 B，或没有达到预设目标，可描述进度落后、数量较少、质量不足或未达期待。",
+    "structure": "对象 A + 参照对象 / 目标 B → 比较尺度 → A 低于 / 未达到 B",
+    "focus": "fall short of 未达到目标；lag behind 在进度或发展上落后；trail behind 在竞赛中落后；be less than 直接表示数量较小；come short of 未达到要求。",
+    "context": "目标标准没达成用 fall short of；发展进度落后用 lag behind；比赛排名落后用 trail behind；客观数值比较用 be less than；正式表达未满足要求用 come short of。",
+    "contrast": "fall short of 与 come short of 都表示未达成，但 fall short of 更常见；lag behind 强调持续差距；trail behind 强调竞赛位置；be less than 是直接数量比较。",
     "examples": [
       {
-        "en": "The revised protocol differs from the original in one important step.",
-        "zh": "修订后的流程与原流程有一个重要步骤不同。",
-        "note": "differ from 指明两个对象的差异。"
+        "en": "The proposal fell short of the safety standards required by the regulator.",
+        "zh": "这项提案未达到监管机构要求的安全标准。",
+        "note": "fall short of 强调未达到目标线。"
       },
       {
-        "en": "Their career paths diverged after university.",
-        "zh": "大学毕业后，他们的职业道路逐渐分岔。",
-        "note": "diverge 突出方向逐渐分开。"
+        "en": "The smaller team trailed behind by two points at halftime.",
+        "zh": "人数较少的队伍在半场时落后两分。",
+        "note": "trail behind 用于竞争或排名落后。"
       }
     ],
     "forms": {
-      "differ from": {
-        "mechanism": "指出两个对象在一个或多个方面不相同。",
-        "pattern": "A differ(s) from B (in + aspect)",
-        "en": "The revised protocol differs from the original in one important step.",
-        "zh": "修订后的流程与原流程有一个重要步骤不同。",
-        "note": "常用 differ from；差异维度可用 in 引出。"
+      "fall short of": {
+        "mechanism": "实际结果低于目标、标准或期待，突出未达标。",
+        "pattern": "A fall(s) short of B (target / standard)",
+        "en": "The proposal fell short of the safety standards required by the regulator.",
+        "zh": "这项提案未达到监管机构要求的安全标准。",
+        "note": "常接目标、标准、要求或期待。"
       },
-      "vary": {
-        "mechanism": "表示数值、形式或情况并非固定一致，会随对象、时间或条件变化。",
-        "pattern": "A vary(s)；vary from X to Y；vary with + condition",
-        "en": "Response times vary with network traffic.",
-        "zh": "响应时间会随网络流量变化。",
-        "note": "vary 不一定表示对立，常表示波动或差异范围。"
+      "lag behind": {
+        "mechanism": "在进度、技术、发展或表现上落后于参照对象，强调差距持续存在。",
+        "pattern": "A lag(s) behind B (in + aspect)",
+        "en": "The rural network still lags behind urban areas in connection speed.",
+        "zh": "农村网络在连接速度方面仍落后于城市地区。",
+        "note": "常用于发展、进度、技术、薪资或表现差距。"
       },
-      "diverge": {
-        "mechanism": "表示原本接近或共享起点的路线、观点或趋势逐渐分开。",
-        "pattern": "A diverge(s) from B",
-        "en": "The two research teams diverged on how to interpret the results.",
-        "zh": "两个研究团队在如何解释结果的问题上出现了分歧。",
-        "note": "比 differ 更强调方向分离或观点分歧的过程。"
+      "trail behind": {
+        "mechanism": "在比赛、竞选或排名中处于落后位置，通常可量化领先差距。",
+        "pattern": "A trail(s) behind B (by + margin)",
+        "en": "The smaller team trailed behind by two points at halftime.",
+        "zh": "人数较少的队伍在半场时落后两分。",
+        "note": "强调竞赛中的位置落后，比 lag behind 更有比赛感。"
       },
-      "contrast with": {
-        "mechanism": "把两个对象并置，使其差异变得明显。",
-        "pattern": "A contrast(s) with B",
-        "en": "The quiet village contrasts with the busy city nearby.",
-        "zh": "这个安静的村庄与附近繁忙的城市形成对照。",
-        "note": "contrast A with B 是主动进行对照；A contrasts with B 描述对照关系。"
+      "be less than": {
+        "mechanism": "直接判断一个数值、数量或程度小于另一个数值或标准。",
+        "pattern": "A be less than B",
+        "en": "The actual cost was less than the original estimate.",
+        "zh": "实际成本低于最初的估算。",
+        "note": "适合客观比较；less than 也可表示少于某个数量。"
       },
-      "be unlike": {
-        "mechanism": "直接判断一个对象不像另一个对象。",
-        "pattern": "A be unlike B",
-        "en": "Unlike her earlier novels, this book has no first-person narrator.",
-        "zh": "与她早期的小说不同，这本书没有第一人称叙述者。",
-        "note": "unlike 可作介词放在名词前，也可作 be unlike 的表语。"
+      "come short of": {
+        "mechanism": "未能达到某个要求、目标或期待，常见于正式或较书面语境。",
+        "pattern": "A come(s) short of B",
+        "en": "The evidence comes short of proving that the two events are connected.",
+        "zh": "这些证据还不足以证明两个事件有关联。",
+        "note": "固定搭配 come short of；现代英语中 fall short of 更常见。"
       }
     }
   },
-  "相等": {
-    "definition": "两个对象在数量、价值、程度、地位或效果上达到相同水平。某一维度相等，不代表所有属性都相同。",
-    "structure": "对象 A + 对象 B → 选定尺度 / 标准 → 数值或效力相同",
-    "focus": "equal 表示数值相等；be equal to 是系表结构；match 表示匹配或相当；be equivalent to 强调功能或效力等价；tally with 表示信息相符；square with 表示逻辑或事实吻合。",
-    "context": "数学数值用 equal；一般水平比较用 be equal to；数量、表现相当用 match；功能等价用 equivalent to；数据核对用 tally with；解释与证据相符用 square with。",
-    "contrast": "equal 可作动词或形容词；be equal to 表示同一尺度相等；equivalent 不要求形式相同；match 强调对应或匹配；tally with / square with 常用于信息或证据一致。",
+  "适合": {
+    "definition": "某人或某物与用途、条件、角色或对象之间具有匹配关系。适合不是单纯相似，而是特征能够满足特定要求。",
+    "structure": "主体 / 事物 → 具备某些特征 → 与用途 / 人 / 条件匹配",
+    "focus": "fit 强调尺寸、条件或要求吻合；suit 强调对人或用途合宜；befit 强调身份或场合相称；become (someone) 指衣着风格衬托某人；be suitable for 表示符合用途要求。",
+    "context": "尺寸规格吻合用 fit；安排和风格合宜用 suit；身份场合相称用 befit；服装造型衬人用 become；用途和资格匹配用 be suitable for。",
+    "contrast": "fit 关注是否装得下或满足条件；suit 关注是否对人或用途合宜；befit 偏正式；become 作“衬托”时通常以人为宾语，不能与 become=变成混淆。",
     "examples": [
       {
-        "en": "The total cost equals the sum of the three invoices.",
-        "zh": "总成本等于这三张发票金额之和。",
-        "note": "equal 作动词直接连接两个数值。"
+        "en": "These shoes fit me, but the style does not suit my needs.",
+        "zh": "这双鞋尺寸合脚，但款式不适合我的需求。",
+        "note": "fit 与 suit 区分尺寸匹配和用途合宜。"
       },
       {
-        "en": "The witness's account tallies with the video evidence.",
-        "zh": "证人的陈述与视频证据相符。",
-        "note": "tally with 强调信息之间吻合。"
+        "en": "A quiet tone would befit the seriousness of the occasion.",
+        "zh": "庄重的场合适合采用平静的语气。",
+        "note": "befit 强调与场合或身份相称。"
       }
     ],
     "forms": {
-      "equal": {
-        "mechanism": "把两个数值、数量或程度判断为相同。",
-        "pattern": "A equal(s) B",
-        "en": "The total cost equals the sum of the three invoices.",
-        "zh": "总成本等于这三张发票金额之和。",
-        "note": "equal 作动词直接接比较项，不加 to。"
+      "fit": {
+        "mechanism": "在尺寸、形状、条件或要求上吻合，重点是能否容纳或满足约束。",
+        "pattern": "A fit(s) B；fit the requirements",
+        "en": "The replacement part fits the slot exactly.",
+        "zh": "替换零件与插槽完全吻合。",
+        "note": "fit 可指尺寸合适，也可指满足要求。"
       },
-      "be equal to": {
-        "mechanism": "说明对象在数量、价值、权利或程度上与另一对象相同。",
-        "pattern": "A be equal to B",
-        "en": "One liter of water is equal to one thousand milliliters.",
-        "zh": "一升水等于一千毫升。",
-        "note": "be + equal + to；不要与动词 equal 混淆。"
+      "suit": {
+        "mechanism": "某种选择、风格或安排对特定的人、用途或情况合宜。",
+        "pattern": "A suit(s) B",
+        "en": "The flexible schedule suits employees who work across time zones.",
+        "zh": "这种灵活的时间安排适合跨时区工作的员工。",
+        "note": "常以人、用途、口味、条件作宾语，不强调物理尺寸。"
       },
-      "match": {
-        "mechanism": "表示数量、质量、颜色、表现或需求相配、相当。",
-        "pattern": "A match(es) B",
-        "en": "The funds raised matched the amount promised by the sponsor.",
-        "zh": "筹集到的资金与赞助方承诺的金额相当。",
-        "note": "match 常表示匹配或达到同等水平，不限于严格数学相等。"
+      "befit": {
+        "mechanism": "某种行为、语言或选择与一个人的身份、地位或场合相称。",
+        "pattern": "A befit(s) B",
+        "en": "Such a careful response befits the head of the department.",
+        "zh": "如此审慎的回应符合部门负责人的身份。",
+        "note": "正式用语，常用于身份、地位、场合与行为的匹配。"
       },
-      "be equivalent to": {
-        "mechanism": "表示形式不同但功能、价值、意义或效果等价。",
-        "pattern": "A be equivalent to B",
-        "en": "A four-year degree is not always equivalent to four years of relevant work experience.",
-        "zh": "四年制学位并不总是等同于四年的相关工作经验。",
-        "note": "equivalent 强调可替代或效力相当，不表示所有属性相同。"
+      "become (sb)": {
+        "mechanism": "某种颜色、衣着或风格使某人显得好看、得体或更有魅力。",
+        "pattern": "Clothing / color become(s) someone",
+        "en": "That shade of blue really becomes you.",
+        "zh": "那种蓝色真的很衬你。",
+        "note": "这里 become 是“衬托、适合某人”，不是“变成”。"
       },
-      "tally with": {
-        "mechanism": "表示记录、数字或说法与另一项信息吻合。",
-        "pattern": "A tally / tallies with B",
-        "en": "The sales figures tally with the numbers in the audited report.",
-        "zh": "销售数据与审计报告中的数字吻合。",
-        "note": "常用于数据、账目、证词等相互核对。"
-      },
-      "square with": {
-        "mechanism": "表示解释、行为或事实与原则、证据或说法一致。",
-        "pattern": "A square(s) with B",
-        "en": "His explanation does not square with the timestamps in the log.",
-        "zh": "他的解释与日志中的时间戳对不上。",
-        "note": "常用于逻辑、事实或证据一致性。"
+      "be suitable for": {
+        "mechanism": "说明对象符合某用途、年龄、任务或环境的基本要求。",
+        "pattern": "A be suitable for B / doing sth",
+        "en": "This material is suitable for outdoor use because it resists moisture.",
+        "zh": "这种材料适合户外使用，因为它能防潮。",
+        "note": "常见 suitable for + 名词 / 动名词，强调客观适用性。"
       }
     }
   }
