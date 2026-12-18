@@ -159,7 +159,7 @@ window.DIRECTION_GUIDES = Object.assign(window.DIRECTION_GUIDES || {}, {
         "zh": "实验室将受污染的样本与干净批次分开。",
         "note": "强调分离动作或结果；可用于物理、组织和分类。"
       },
-      "split from": {
+      "split (from)": {
         "mechanism": "从原有群体、组织或阵营中分离出来，形成独立部分。",
         "pattern": "split from + 群体 / 组织",
         "en": "The regional office split from the parent organization and became an independent entity.",
