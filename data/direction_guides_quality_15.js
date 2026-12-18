@@ -103,6 +103,13 @@ window.DIRECTION_GUIDES = Object.assign(window.DIRECTION_GUIDES || {}, {
         "zh": "你听说上周发布的那款新开源数据库了吗？",
         "note": "通常表示听说过其存在；若强调收到具体消息，常用 hear about。"
       },
+      "learn (that)": {
+        "mechanism": "通过学习、阅读、训练或经历获得此前未知的事实或知识。",
+        "pattern": "learn + that-clause / wh-clause / about + 名词",
+        "en": "We learned that the archive contained a second copy of the original dataset.",
+        "zh": "我们得知档案中还保存着原始数据集的第二份副本。",
+        "note": "learn that 表示通过某种经历或信息来源得知事实；learn about 更强调了解某个主题。"
+      },
       "ascertain": {
         "mechanism": "通过调查、检查或证据核实某事实，最终确定其真实性或具体情况。",
         "pattern": "ascertain + 名词 / whether / how / that-clause",
