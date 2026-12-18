@@ -240,7 +240,7 @@ window.DIRECTION_GUIDES = Object.assign(window.DIRECTION_GUIDES || {}, {
         "mechanism": "以速度或先后顺序争取先完成某事或先达到目标。",
         "pattern": "race to do；race against + 时间 / 对手",
         "en": "Hospitals raced to secure additional oxygen supplies before the storm arrived.",
-        "zh": "风暴来临前，各家医院争分夺秒地 확보额外氧气供应。",
+        "zh": "风暴来临前，各家医院争分夺秒地 确保额外氧气供应。",
         "note": "强调速度和时间压力；race against time 是固定表达。"
       },
       "jockey for": {
